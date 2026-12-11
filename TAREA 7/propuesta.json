@@ -1,0 +1,47 @@
+{
+  "tarea": "TAREA 7",
+  "cambio": "gestion-prestamos-vehiculos",
+  "titulo": "Gestión de préstamos de vehículos",
+  "fecha": "2026-12-11",
+  "autor_github": "JonathanPresinal",
+  "repositorio": "https://github.com/JonathanPresinal/Jonathan_Presinal_FPI_2026_C3",
+  "lenguaje": "C11",
+  "interfaz": "TUI de pantalla completa inspirada en opencode",
+  "persistencia": "Archivos JSON planos en data/",
+  "moneda": "DOP",
+  "por_que": "El negocio de préstamos de vehículos necesita una herramienta local para registrar clientes, calcular la cuota mensual de cada financiamiento y consultar la tabla de pagos con sus saldos, sin depender de hojas de cálculo ni de registros manuales. Al mismo tiempo, el proyecto debe servir como ejemplo didáctico de programación en C: TUI de consola, estructuras de datos, memoria dinámica, archivos JSON y separación en módulos.",
+  "que_cambia": [
+    "Nueva aplicación de consola en C11 con una TUI de pantalla completa inspirada en opencode: barra lateral de navegación, panel principal, barra de estado y atajos de teclado.",
+    "Gestión de clientes: crear, listar, buscar, modificar y borrar. El borrado se bloquea si el cliente tiene préstamos registrados.",
+    "Gestión de préstamos: alta, listado y detalle con cliente, descripción del vehículo, valor_vehiculo, avance del cliente, monto financiado, plazo en meses, tasa de interés anual y fecha de inicio.",
+    "Cálculo de cuota fija mediante amortización francesa y generación de la tabla mensual con interés, capital, cuota y saldo.",
+    "Registro de cuotas pagadas: cada cuota se marca como pagada con su fecha; no se manejan abonos parciales ni mora. El estado del préstamo cambia a pagado al completar todas las cuotas.",
+    "Reportes por cliente: lista de préstamos del cliente y, para cada préstamo, calendario mes a mes con cuota, interés, capital, saldo y estado de pago.",
+    "Persistencia en archivos JSON planos y legibles, con escritura atómica para evitar corrupción, y datos de ejemplo para probar el programa.",
+    "Compilación con Makefile y build.bat usando el gcc de MinGW disponible; sin dependencias externas.",
+    "Documentación didáctica en README.md: arquitectura, formato de los datos, fórmula de la cuota y guía de uso."
+  ],
+  "capacidades_nuevas": [
+    "gestion-clientes: alta, consulta, modificación y borrado seguro de clientes, con validación de datos y conservación del historial de préstamos.",
+    "gestion-prestamos: creación de préstamos de vehículos, cálculo de la cuota fija, tabla de amortización y registro de cuotas pagadas.",
+    "reportes-prestamos: reporte de préstamos por cliente y calendario mensual de pagos con saldos y estado.",
+    "interfaz-tui: experiencia de terminal de pantalla completa con navegación por teclado, formularios, tablas y mensajes.",
+    "persistencia-json: almacenamiento en archivos JSON planos, identificadores únicos, carga al iniciar y guardado seguro."
+  ],
+  "capacidades_modificadas": [],
+  "impacto": [
+    "Proyecto nuevo: código en src/, datos en data/, documentación en README.md, Makefile y build.bat.",
+    "Se compila con gcc 8.1 (MinGW, C11) ya instalado en el equipo; no se agregan bibliotecas externas.",
+    "La TUI depende de ANSI y del teclado de la consola de Windows; no hay servicios, APIs ni red.",
+    "Los archivos data/clientes.json, data/prestamos.json y data/pagos.json se crean con datos de ejemplo y se conservan entre ejecuciones."
+  ],
+  "decisiones": [
+    "La interfaz será una TUI propia con ANSI y consola de Windows, no ncurses, para que el ejecutable funcione sin configurar TERMINFO.",
+    "El dinero se manejará en centavos y la cuota se calculará con amortización francesa, con ajuste de la última cuota.",
+    "La tabla de cuotas se guardará dentro del préstamo y los pagos en un archivo separado.",
+    "Los identificadores se conservarán en data/meta.json para no reutilizar IDs de registros borrados.",
+    "No se implementarán abonos parciales, mora, edición de préstamos ni exportaciones en este cambio.",
+    "El programa será de un solo usuario y una sola instancia; no habrá autenticación, red ni base de datos."
+  ],
+  "estado": "Planificación completa; pendiente de implementación"
+}
