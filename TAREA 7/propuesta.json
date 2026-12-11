@@ -1,47 +1,185 @@
 {
   "tarea": "TAREA 7",
-  "cambio": "gestion-prestamos-vehiculos",
-  "titulo": "Gestión de préstamos de vehículos",
+  "version": "2.0",
   "fecha": "2026-12-11",
   "autor_github": "JonathanPresinal",
   "repositorio": "https://github.com/JonathanPresinal/Jonathan_Presinal_FPI_2026_C3",
+  "cambio_openspec": "gestion-prestamos-vehiculos",
+  "titulo": "Gestión de préstamos de vehículos",
+  "estado": "Planificación completa (4/4 artefactos OpenSpec); implementación pendiente (0/52 tareas)",
+  "validacion": "openspec validate gestion-prestamos-vehiculos --strict: aprobado el 2026-12-11",
+  "idioma": "Español",
+  "plataforma": "Windows 10 o superior, consola con VT y UTF-8",
   "lenguaje": "C11",
-  "interfaz": "TUI de pantalla completa inspirada en opencode",
-  "persistencia": "Archivos JSON planos en data/",
-  "moneda": "DOP",
+  "compilador": "gcc 8.1.0 de Code::Blocks MinGW y mingw32-make 4.2.1",
+  "dependencias": "Ninguna biblioteca externa; solo la biblioteca estándar de C y la API de consola de Windows",
+  "interfaz": "TUI de pantalla completa inspirada en opencode: sidebar, panel principal, barra de estado y atajos",
+  "persistencia": "Archivos JSON planos en data/ con escritura atómica y contadores de identificadores en meta.json",
+  "moneda": "Peso dominicano (DOP), mostrado como RD$ 950,000.00",
+  "resumen": "Aplicación de consola en C11 para administrar clientes y préstamos de vehículos, calcular la cuota fija con amortización francesa y consultar la tabla de pagos con saldos, usando una TUI estilo opencode y archivos JSON planos.",
   "por_que": "El negocio de préstamos de vehículos necesita una herramienta local para registrar clientes, calcular la cuota mensual de cada financiamiento y consultar la tabla de pagos con sus saldos, sin depender de hojas de cálculo ni de registros manuales. Al mismo tiempo, el proyecto debe servir como ejemplo didáctico de programación en C: TUI de consola, estructuras de datos, memoria dinámica, archivos JSON y separación en módulos.",
+  "objetivos": [
+    "Registrar, consultar, modificar y borrar clientes con validación de datos y conservación del historial.",
+    "Crear préstamos de vehículos con valor_vehiculo, avance, plazo, tasa anual y fecha de inicio.",
+    "Calcular la cuota fija y la tabla de amortización con precisión de centavos y saldo final cero.",
+    "Registrar y anular pagos de cuotas, con estado del préstamo derivado.",
+    "Ofrecer reportes por cliente y calendario mensual con saldos, totales y cuotas vencidas.",
+    "Persistir todo en JSON plano, recuperar el estado al iniciar y no sobrescribir datos corruptos.",
+    "Servir como proyecto didáctico compilable con MinGW, sin dependencias externas."
+  ],
   "que_cambia": [
-    "Nueva aplicación de consola en C11 con una TUI de pantalla completa inspirada en opencode: barra lateral de navegación, panel principal, barra de estado y atajos de teclado.",
-    "Gestión de clientes: crear, listar, buscar, modificar y borrar. El borrado se bloquea si el cliente tiene préstamos registrados.",
-    "Gestión de préstamos: alta, listado y detalle con cliente, descripción del vehículo, valor_vehiculo, avance del cliente, monto financiado, plazo en meses, tasa de interés anual y fecha de inicio.",
+    "Nueva aplicación de consola en C11 con TUI de pantalla completa inspirada en opencode: barra lateral, panel principal, barra de estado y atajos.",
+    "Gestión de clientes: crear, listar, buscar, modificar y borrar; cédula única y borrado bloqueado si hay préstamos.",
+    "Gestión de préstamos: alta, listado y detalle con cliente, vehículo, valor_vehiculo, avance, monto financiado, meses, tasa anual y fecha de inicio.",
     "Cálculo de cuota fija mediante amortización francesa y generación de la tabla mensual con interés, capital, cuota y saldo.",
-    "Registro de cuotas pagadas: cada cuota se marca como pagada con su fecha; no se manejan abonos parciales ni mora. El estado del préstamo cambia a pagado al completar todas las cuotas.",
-    "Reportes por cliente: lista de préstamos del cliente y, para cada préstamo, calendario mes a mes con cuota, interés, capital, saldo y estado de pago.",
-    "Persistencia en archivos JSON planos y legibles, con escritura atómica para evitar corrupción, y datos de ejemplo para probar el programa.",
-    "Compilación con Makefile y build.bat usando el gcc de MinGW disponible; sin dependencias externas.",
-    "Documentación didáctica en README.md: arquitectura, formato de los datos, fórmula de la cuota y guía de uso."
+    "Registro de cuotas pagadas con su fecha; no hay abonos parciales ni mora; el préstamo pasa a pagado al completar todas las cuotas.",
+    "Anulación de pagos con confirmación para corregir errores; la cuota vuelve a pendiente y el estado del préstamo se recalcula.",
+    "Reportes: general por cliente, préstamos de un cliente y calendario mensual con estado pagada/pendiente/vencida y resumen de totales.",
+    "Persistencia en data/clientes.json, data/prestamos.json, data/pagos.json y data/meta.json, con escritura atómica y datos de ejemplo.",
+    "Pruebas automatizadas de amortización, fechas, moneda, JSON, almacenamiento y reportes, más una lista de verificación manual de la TUI.",
+    "Compilación con Makefile y build.bat usando el gcc de MinGW; documentación didáctica en README.md."
+  ],
+  "fuera_de_alcance": [
+    "Multiusuario, red, autenticación, roles o bloqueo de archivos; el programa es de un solo usuario y una sola instancia.",
+    "Base de datos, ORM o servicios externos.",
+    "Abonos parciales, mora, intereses moratorios, refinanciamiento o recálculo de préstamos ya creados.",
+    "Edición o borrado de préstamos; solo se crean y se consultan, y los errores de pago se corrigen anulando el pago.",
+    "Exportación a PDF, Excel, CSV, impresión o envío por correo.",
+    "Compatibilidad con Linux o macOS en este cambio; la capa de terminal queda aislada para una adaptación futura.",
+    "Importación de datos existentes o migración desde hojas de cálculo.",
+    "Intereses por mora, cargos adicionales o seguros."
   ],
   "capacidades_nuevas": [
     "gestion-clientes: alta, consulta, modificación y borrado seguro de clientes, con validación de datos y conservación del historial de préstamos.",
-    "gestion-prestamos: creación de préstamos de vehículos, cálculo de la cuota fija, tabla de amortización y registro de cuotas pagadas.",
-    "reportes-prestamos: reporte de préstamos por cliente y calendario mensual de pagos con saldos y estado.",
-    "interfaz-tui: experiencia de terminal de pantalla completa con navegación por teclado, formularios, tablas y mensajes.",
-    "persistencia-json: almacenamiento en archivos JSON planos, identificadores únicos, carga al iniciar y guardado seguro."
+    "gestion-prestamos: creación de préstamos de vehículos, cálculo de la cuota fija, tabla de amortización, pago y anulación de cuotas.",
+    "reportes-prestamos: reporte general por cliente, préstamos de un cliente y calendario mensual de pagos con saldos, totales y estado.",
+    "interfaz-tui: experiencia de terminal de pantalla completa con navegación por teclado, formularios, tablas, mensajes y confirmaciones.",
+    "persistencia-json: almacenamiento en archivos JSON planos, identificadores únicos, carga al iniciar, integridad referencial y guardado atómico."
   ],
   "capacidades_modificadas": [],
+  "requisitos_clave": [
+    "Clientes: nombre, cédula y teléfono obligatorios; cédula única; correo con @ si se informa; borrado bloqueado si el cliente tiene préstamos.",
+    "Préstamos: cliente existente, valor_vehiculo > 0, 0 <= avance < valor_vehiculo, 1 <= meses <= 120, 0 <= tasa_anual <= 100 y fecha válida; monto_financiado = valor_vehiculo - avance.",
+    "Amortización: cuota fija francesa; tasa mensual = tasa_anual / 100 / 12; si la tasa es 0, cuota = monto_financiado / meses; redondeo a centavos y última cuota ajustada.",
+    "Pagos: solo se paga una cuota completa; una sola vez por cuota; se registra la fecha; se puede anular con confirmación; el estado activo/pagado se deriva.",
+    "Reportes: general por cliente ordenado por nombre, préstamos de un cliente, calendario mensual y resumen; una cuota pendiente vencida se muestra como vencida.",
+    "TUI: pantalla completa, navegación por teclado, formularios con validación, tablas con desplazamiento, mensajes de éxito/error y confirmaciones S/N; mínimo 80x24.",
+    "Persistencia: JSON UTF-8 válido, carga al iniciar, archivo corrupto no se sobrescribe, IDs únicos persistidos en meta.json, guardado atómico e integridad referencial."
+  ],
+  "modelo_datos": [
+    "Cliente: id, nombre, cedula, telefono, direccion, correo.",
+    "Prestamo: id, cliente_id, vehiculo, valor_vehiculo, avance, monto_financiado, meses, tasa_anual, fecha_inicio y cuotas.",
+    "Cuota: numero, vencimiento, cuota, interes, capital y saldo.",
+    "Pago: id, prestamo_id, cuota_numero y fecha.",
+    "Meta: siguiente_cliente, siguiente_prestamo y siguiente_pago.",
+    "Estado del préstamo: derivado de los pagos (activo si quedan cuotas pendientes; pagado si todas están pagadas).",
+    "Archivos: data/clientes.json, data/prestamos.json, data/pagos.json y data/meta.json."
+  ],
+  "formula_cuota": "cuota = redondear(financiado * i / (1 - (1 + i)^(-n))), donde i = tasa_anual / 100 / 12 y n = meses; si i = 0, cuota = redondear(financiado / n).",
+  "reglas_calculo": [
+    "Interés del mes = redondear(saldo anterior * i); capital = cuota - interés; saldo = saldo anterior - capital.",
+    "La última cuota absorbe la diferencia de redondeo y deja el saldo exactamente en 0.00.",
+    "La primera cuota vence un mes después de la fecha de inicio, conservando el día o usando el último día del mes; las siguientes conservan el día ancla.",
+    "Todo el dinero se maneja en centavos con long long; se formatea como RD$ 950,000.00 y se redondea con llround."
+  ],
+  "pantallas": [
+    "Clientes: lista con búsqueda, alta, edición y borrado con confirmación.",
+    "Préstamos: lista, alta con selección de cliente, detalle con tabla de cuotas, pago y anulación.",
+    "Reportes: general por cliente, préstamos de un cliente y calendario mensual con resumen.",
+    "Salir: restaura la terminal y termina."
+  ],
+  "atajos_teclado": [
+    "Flechas arriba/abajo: mover selección; Enter: abrir o confirmar; Esc: volver o cancelar; Tab: siguiente campo.",
+    "Clientes: n nuevo, e editar, d borrar, / buscar.",
+    "Préstamos: n nuevo; en el detalle, p pagar cuota y u anular pago.",
+    "Confirmaciones: S aceptar, N cancelar.",
+    "q: salir desde la pantalla principal; Ctrl+C: salir restaurando la terminal."
+  ],
+  "estructura_proyecto": [
+    "src/: main.c, app, modelo, clientes, prestamos, amortizacion, reportes, storage, json, fechas, moneda, texto, terminal, ui y pantallas específicas.",
+    "tests/test_core.c: pruebas de los módulos puros y del almacenamiento.",
+    "data/: clientes.json, prestamos.json, pagos.json y meta.json.",
+    "Makefile, build.bat, run.bat y README.md."
+  ],
+  "entregables": [
+    "Aplicación compilable presinalprestamos.exe con la TUI completa.",
+    "Código fuente modular en C11, sin dependencias externas.",
+    "Datos de ejemplo con dos clientes, dos préstamos y pagos parciales.",
+    "Pruebas automatizadas y lista de verificación manual.",
+    "README didáctico con arquitectura, formato JSON, fórmula, atajos, compilación y respaldo.",
+    "Propuesta OpenSpec completa: proposal, cinco specs, design y tasks."
+  ],
+  "criterios_aceptacion": [
+    "openspec validate gestion-prestamos-vehiculos --strict pasa sin errores.",
+    "build.bat compila sin warnings y genera presinalprestamos.exe.",
+    "mingw32-make test ejecuta todas las pruebas y todas pasan.",
+    "Se puede crear, buscar, editar y borrar un cliente; el borrado se bloquea si tiene préstamos.",
+    "Se puede crear un préstamo y su tabla coincide con la cuota y los saldos calculados.",
+    "Se puede pagar y anular una cuota; el estado del préstamo cambia correctamente.",
+    "Los reportes muestran totales, saldo pendiente y cuotas vencidas correctamente.",
+    "Los cambios sobreviven al reinicio; un archivo corrupto no se sobrescribe y un archivo faltante se crea.",
+    "La TUI se restaura al salir y muestra un mensaje claro si la terminal es menor a 80x24.",
+    "El README permite compilar y usar el programa sin ayuda adicional."
+  ],
+  "pruebas": [
+    "Amortización: 120,000.00 a 0% en 12 meses da cuota 10,000.00; 100,000.00 a 12% en 12 meses da cuota 8,884.88.",
+    "Amortización: la suma del capital de las cuotas es igual al monto financiado y el saldo final es 0.00.",
+    "Fechas: años bisiestos, fin de mes y el caso 2026-01-31 -> 2026-02-28 -> 2026-03-31.",
+    "Moneda: formato RD$ 950,000.00 y parseo de montos con comas y decimales.",
+    "JSON: ida y vuelta, escapes, UTF-8, archivos corruptos, claves duplicadas y profundidad excesiva.",
+    "Almacenamiento: guardado atómico, archivos faltantes, referencias inválidas y contadores de IDs.",
+    "Reportes: totales y saldo pendiente con 0, 1 y varias cuotas pagadas.",
+    "Manual TUI: --diagnostico, navegación, CRUD, pago, anulación, reportes, terminal pequeña y salida."
+  ],
+  "riesgos": [
+    "La TUI ANSI no funciona en consolas antiguas o sin VT; mitigación: validar al iniciar, mostrar un error claro y documentar Windows 10+.",
+    "Codificación UTF-8 mal renderizada; mitigación: configurar CP_UTF8, recortar por puntos de código y probar nombres con acentos.",
+    "Errores de redondeo en intereses; mitigación: dinero en centavos, llround y ajuste de la última cuota con vectores de prueba.",
+    "Parser JSON propio con casos límite; mitigación: subconjunto estricto, límite de profundidad, pruebas de ida y vuelta y errores con línea/columna.",
+    "Pérdida de datos si falla el guardado; mitigación: archivo temporal, reemplazo atómico, reversión en memoria y nunca sobrescribir un archivo corrupto al cargar.",
+    "Dos instancias modificando los archivos; mitigación: documentar un solo usuario/una instancia; el bloqueo queda fuera de alcance.",
+    "El archivo de préstamos crece por la tabla persistida; mitigación: aceptable para el volumen esperado y normalizable en un cambio futuro.",
+    "El compilador no está en el PATH; mitigación: build.bat antepone Code::Blocks MinGW y el README explica cómo ajustarlo."
+  ],
+  "supuestos_y_restricciones": [
+    "Un solo usuario y una sola instancia; no hay autenticación ni concurrencia.",
+    "Windows 10+ con consola que soporte VT y UTF-8; el mínimo de la TUI es 80x24.",
+    "Los montos se expresan en DOP y las fechas en AAAA-MM-DD; no se usan formatos regionales.",
+    "No se importan datos existentes ni se migran esquemas en este cambio.",
+    "No se usan ncurses, cJSON ni otras bibliotecas externas; solo C11 y la API de Windows."
+  ],
   "impacto": [
-    "Proyecto nuevo: código en src/, datos en data/, documentación en README.md, Makefile y build.bat.",
-    "Se compila con gcc 8.1 (MinGW, C11) ya instalado en el equipo; no se agregan bibliotecas externas.",
+    "Proyecto nuevo: código en src/, pruebas en tests/, datos en data/, documentación en README.md, Makefile, build.bat y run.bat.",
+    "Se compila con gcc 8.1 (MinGW, C11) ya instalado; no se agregan bibliotecas externas.",
     "La TUI depende de ANSI y del teclado de la consola de Windows; no hay servicios, APIs ni red.",
-    "Los archivos data/clientes.json, data/prestamos.json y data/pagos.json se crean con datos de ejemplo y se conservan entre ejecuciones."
+    "Se crean y conservan data/clientes.json, data/prestamos.json, data/pagos.json y data/meta.json.",
+    "El cambio es local y didáctico; no afecta sistemas existentes porque el proyecto no tenía código de aplicación."
   ],
   "decisiones": [
     "La interfaz será una TUI propia con ANSI y consola de Windows, no ncurses, para que el ejecutable funcione sin configurar TERMINFO.",
     "El dinero se manejará en centavos y la cuota se calculará con amortización francesa, con ajuste de la última cuota.",
-    "La tabla de cuotas se guardará dentro del préstamo y los pagos en un archivo separado.",
+    "La tabla de cuotas se guardará dentro del préstamo y los pagos en un archivo separado; el estado se deriva de los pagos.",
     "Los identificadores se conservarán en data/meta.json para no reutilizar IDs de registros borrados.",
-    "No se implementarán abonos parciales, mora, edición de préstamos ni exportaciones en este cambio.",
-    "El programa será de un solo usuario y una sola instancia; no habrá autenticación, red ni base de datos."
+    "El guardado será atómico: archivo .tmp, _commit y MoveFileExA; si falla, se conserva el archivo anterior.",
+    "No se implementarán abonos parciales, mora, edición/borrado de préstamos ni exportaciones en este cambio.",
+    "El programa será de un solo usuario y una sola instancia; no habrá autenticación, red ni base de datos.",
+    "Se agregarán pruebas automatizadas de los módulos críticos y una lista de verificación manual de la TUI."
   ],
-  "estado": "Planificación completa; pendiente de implementación"
+  "metricas_exito": [
+    "Un usuario puede registrar un cliente y un préstamo y consultar su calendario sin editar archivos a mano.",
+    "Los totales del reporte coinciden con la tabla de amortización y con los pagos registrados.",
+    "Los datos sobreviven al reinicio; un archivo corrupto no se sobrescribe y un archivo faltante se crea.",
+    "El proyecto compila sin warnings y todas las pruebas pasan en el equipo objetivo."
+  ],
+  "artefactos_openspec": [
+    "proposal.md",
+    "specs/gestion-clientes/spec.md",
+    "specs/gestion-prestamos/spec.md",
+    "specs/reportes-prestamos/spec.md",
+    "specs/interfaz-tui/spec.md",
+    "specs/persistencia-json/spec.md",
+    "design.md",
+    "tasks.md (52 tareas en 11 grupos)"
+  ],
+  "siguiente_paso": "Implementar las tareas de tasks.md en orden, ejecutar build.bat y mingw32-make test, completar la verificación manual de la TUI y archivar el cambio con openspec archive."
 }
