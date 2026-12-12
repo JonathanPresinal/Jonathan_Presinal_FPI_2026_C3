@@ -1,0 +1,10 @@
+/biblioteca
+/biblioteca.exe
+/tests/test_dominio
+/tests/test_dominio.exe
+/tests/tmp_biblioteca.json
+/tests/tmp_biblioteca.json.tmp
+/data/biblioteca.json
+/data/biblioteca.json.tmp
+*.o
+*.obj
